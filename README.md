@@ -566,7 +566,14 @@ The following steps are critical to ensure the converted project builds and runs
   
 - *Unexpected Reserved Keyword* is a frequently encountered issue. This typically occurs when `async` and `await` are used incorrectly. For example, using await outside of an async function or misplacing the async keyword in handler definitions.
 
-- For security, define `@requires` annotations and configure `xs-security.json` accordingly.
+> [!WARNING]
+> Before deploying to any environment, you **must** add authorization to the migrated CAP service layer. The migration tool does not automatically map `xsprivileges` to CAP roles. Failing to do so will expose all entities and procedures — including PII data — to any authenticated caller with no access control.
+>
+> Required steps:
+> - Define an `xs-security.json` with scopes and role-templates matching your former `xsprivileges`.
+> - Add `@requires` or `@restrict` annotations to all CAP service definitions and entities before deployment.
+>
+> See the SAP CAP documentation on [authorization and access control](https://cap.cloud.sap/docs/guides/authorization).
 
 - If xsjs logic depends on HANA procedures or views, consider rewriting as CDS views or wrapping them in srv.on(...) handlers.
 
